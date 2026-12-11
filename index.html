@@ -62,7 +62,7 @@ $('template').textContent='下载已核对数据 CSV';$('template').onclick=()=>
 $('upload').onclick=()=>$('file').click();$('file').onchange=async e=>{if(e.target.files[0])ingest(await e.target.files[0].text());e.target.value=''};
 $('paste').onclick=()=>ingest($('csv').value);
 $('restore').onclick=()=>{data=SOURCE.data;custom=false;years();$('year').value='2026';$('reset').click();$('error').textContent='已恢复源表数据'};
-$('auditrows').innerHTML=SOURCE.audit.map(r=>'<tr><td>'+r.year+(r.year===2026?'（1—10月）':'')+'</td><td>'+fmt(r.classified)+'</td><td>'+fmt(r.unclassified)+'</td><td>'+fmt(r.sourceTotal)+'</td></tr>').join('');
+$('auditrows').innerHTML=SOURCE.audit.map(r=>'<tr><td>'+r.year+(r.year===2026?'（1—'+SOURCE.metadata.latestMonth+'月）':'')+'</td><td>'+fmt(r.classified)+'</td><td>'+fmt(r.unclassified)+'</td><td>'+fmt(r.sourceTotal)+'</td></tr>').join('');
 $('unknownexport').onclick=()=>download('源表,行号,年份,月份,已知店铺,SKU,成交金额（元）\n'+SOURCE.unrows.map(r=>[r.sheet,r.row,r.year,r.month,r.shop||'未分类',r.sku,r.amount].join(',')).join('\n'),'雀巢店铺_待分类明细.csv');
 years();periods();render();
 
